@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro RMTC Bus</title>
+    <link rel="icon" type="image/jpeg" href="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_Goi%C3%A1s.svg/1200px-Flag_of_Goi%C3%A1s.svg.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Registro RMTC Bus</h1>
+            <p>O diário de bordo de ônibus para usuários de Goiânia e Região Metropolitana</p>
+        </header>
+
+        <nav>
+            <button class="tab-button active" data-tab="meus-cartoes">Meus Cartões</button>
+            <button class="tab-button" data-tab="adicionar-cartao">Adicionar Cartão</button>
+            <button class="tab-button" data-tab="adicionar-recarga">Adicionar Recarga</button>
+            <button class="tab-button" data-tab="registrar-viagem">Registrar Viagem</button>
+            <button class="tab-button" data-tab="minhas-viagens">Minhas Viagens</button>
+        </nav>
+
+        <main>
+            <section id="meus-cartoes" class="tab-content active">
+                <h2>Meus Cartões</h2>
+                <div id="card-list">
+                    <p class="empty-message">Nenhum cartão cadastrado. Adicione um cartão para começar.</p>
+                </div>
+            </section>
+            <section id="adicionar-cartao" class="tab-content">
+                <h2>Adicionar Novo Cartão</h2>
+                <form id="form-adicionar-cartao">
+                    <label for="tipo-cartao">Tipo do Cartão:</label>
+                    <select id="tipo-cartao" name="tipo-cartao" required>
+                        <option value="Bilhete Único">Bilhete Único</option>
+                        <option value="Passe Livre do Trabalhador">Passe Livre do Trabalhador</option>
+                        <option value="Passe Livre Estudantil">Passe Livre Estudantil</option>
+                        <option value="Passe Livre PcD">Passe Livre PcD</option>
+                        <option value="Passe Livre Idoso">Passe Livre Idoso</option>
+                        <option value="QR Code">QR Code</option>
+                    </select>
+                    <div id="saldo-inicial-container">
+                        <label for="saldo-inicial">Saldo Inicial (R$):</label>
+                        <input type="number" id="saldo-inicial" name="saldo-inicial" step="0.01" placeholder="Ex: 20.00">
+                    </div>
+                    <button type="submit">Salvar Cartão</button>
+                </form>
+            </section>
+            <section id="adicionar-recarga" class="tab-content">
+                <h2>Adicionar Recarga</h2>
+                <form id="form-adicionar-recarga">
+                    <label for="cartao-para-recarga">Selecione o Cartão:</label>
+                    <select id="cartao-para-recarga" name="cartao-para-recarga" required></select>
+                    <label for="valor-recarga">Valor da Recarga (R$):</label>
+                    <input type="number" id="valor-recarga" name="valor-recarga" step="0.01" required>
+                    <label for="data-recarga">Data da Recarga:</label>
+                    <input type="date" id="data-recarga" name="data-recarga" required>
+                    <button type="submit">Registrar Recarga</button>
+                </form>
+            </section>
+            <section id="registrar-viagem" class="tab-content">
+                <h2>Registrar Nova Viagem</h2>
+                <form id="form-registrar-viagem">
+                    <label for="titulo-viagem">Título da Viagem:</label>
+                    <input type="text" id="titulo-viagem" name="titulo-viagem" required>
+                    <label for="foto-url">Foto do Veículo (URL):</label>
+                    <input type="url" id="foto-url" name="foto-url" placeholder="https://exemplo.com/foto.jpg">
+                    <label for="modelo-veiculo">Modelo do Veículo:</label>
+                    <input type="text" id="modelo-veiculo" name="modelo-veiculo" placeholder="Ex: Caio Apache Vip IV">
+                    <label for="engine-veiculo">Engine (Chassi):</label>
+                    <input type="text" id="engine-veiculo" name="engine-veiculo" placeholder="Ex: Mercedes-Benz OF-1721 BlueTec 5">
+                    <label for="empresa">Empresa:</label>
+                    <select id="empresa" name="empresa" required>
+                            <option value="HP Transportes Coletivos">HP Transportes Coletivos</option>
+                            <option value="Rápido Araguaia">Rápido Araguaia</option>
+                            <option value="COOTEGO">COOTEGO</option>
+                            <option value="Viação Reunidas">Viação Reunidas</option>
+                            <option value="Metrobus">Metrobus</option>
+                    </select>
+                    <label for="prefixo">Prefixo do Veículo:</label>
+                    <input type="text" id="prefixo" name="prefixo" inputmode="numeric" pattern="[0-9]*" required>
+                    <label for="linha">Linha:</label>
+                    <input type="text" id="linha" name="linha" required placeholder="Ex: 073 - Siqueira / Praia de Iracema">
+                    <label for="ponto-embarque">Ponto de Embarque:</label>
+                    <input type="text" id="ponto-embarque" name="ponto-embarque">
+                    <label for="ponto-desembarque">Ponto de Desembarque:</label>
+                    <input type="text" id="ponto-desembarque" name="ponto-desembarque">
+                    <label for="cartao-utilizado">Cartão Utilizado:</label>
+                    <select id="cartao-utilizado" name="cartao-utilizado" required></select>
+                    <label for="data-hora-viagem">Data e Hora da Viagem:</label>
+                    <input type="datetime-local" id="data-hora-viagem" name="data-hora-viagem" required>
+                    <div id="tarifa-container">
+                        <label for="valor-tarifa">Valor da Tarifa (R$):</label>
+                        <input type="number" id="valor-tarifa" name="valor-tarifa" step="0.01" placeholder="Deixe em branco se usou integração">
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="check-integracao" name="check-integracao">
+                        <label for="check-integracao">Fiz integração ou Embarquei nos Terminais</label>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="check-vincular-viagem" name="check-vincular-viagem">
+                        <label for="check-vincular-viagem">Vincular à viagem anterior?</label>
+                    </div>
+                    <p class="help-text">Habilite essa opção se utilizou outro ônibus para concluir esta viagem.</p>
+                    <button type="submit">Salvar Viagem</button>
+                </form>
+            </section>
+             
+            <section id="minhas-viagens" class="tab-content">
+                <h2>Minhas Viagens Registradas</h2>
+                <div id="calendar-container">
+                    </div>
+                <div id="trip-filter-controls">
+                    <h3 id="trip-list-header">Todas as Viagens</h3>
+                    <button id="show-all-trips-btn" style="display: none;">Mostrar Todas as Viagens</button>
+                </div>
+                <div id="trip-list">
+                    <p class="empty-message">Nenhuma viagem registrada ainda.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Versão 1.0.0 Beta&copy; 2025 Desenvolvido por Darlisson Nobre. Todos os Direitos Reservados. Este WebApp não pussi vínculo com as empresas ou órgão aqui descritos.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

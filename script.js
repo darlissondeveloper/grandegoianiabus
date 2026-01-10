@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p><strong>Engine:</strong> ${trip.engine}</p>
                         <p><strong>Empresa:</strong> ${trip.company}</p>
                         <p><strong>Linha de Embarque:</strong> ${trip.line}</p>
-                        <p><strong>Embarque:</strong> ${trip.boardingPoint || 'Não informado'}</p>
-                        <p><strong>Desembarque:</strong> ${trip.deboardingPoint || 'Não informado'}</p>
+                        <p><strong>Ponto de Embarque:</strong> ${trip.boardingPoint || 'Não informado'}</p>
+                        <p><strong>Ponto de Desembarque:</strong> ${trip.deboardingPoint || 'Não informado'}</p>
                         <p><strong>Cartão:</strong> ${trip.cardUsedName}</p>
                         <p><strong>Tarifa Paga:</strong> R$ ${trip.farePaid.toFixed(2).replace('.', ',')}</p>
                         <div class="trip-actions">
